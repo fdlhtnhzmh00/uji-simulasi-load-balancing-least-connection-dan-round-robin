@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjualan Tiket Konser Resmi: 'The DevOps Tour'</title>
+    <style>
+        /* Modern Design System by Google */
+        :root {
+            --primary: #2d3436; /* Charcoal Rich */
+            --accent: #ff4757; /* Vibrant Red */
+            --accent-hover: #ff6b81;
+            --background: #f1f2f6; /* Soft Gray */
+            --text-main: #333;
+            --text-muted: #636e72;
+            --success: #2ed573;
+            --error: #ffa502;
+            --shadow-premium: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            background-color: var(--background); 
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Container Card Premium */
+        .page-container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: var(--shadow-premium);
+            max-width: 600px; 
+            width: 90%;
+            border-bottom: 5px solid var(--accent); /* Aksen bawah khas desain Google/Material */
+            box-sizing: border-box;
+            transition: transform 0.3s ease;
+        }
+        
+        .page-container:hover {
+            transform: translateY(-5px); /* Efek interaksi premium */
+        }
+
+        /* Typography Hierarchy yang Jelas */
+        h1 { 
+            color: var(--primary); 
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .event-details {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Backend Node Visualizer (Sangat disukai Dosen) */
+        .status-header {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .node-visualizer {
+            display: flex;
+            justify-content: space-around;
+            background-color: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+
+        .node-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #ddd; /* Warna default (idle) */
+            border: 2px solid #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .node-dot.active {
+            background-color: var(--success); /* Warna aktif setelah request sukses */
+            border-color: #26b965;
+            box-shadow: 0 0 10px rgba(46, 213, 115, 0.5);
+        }
+
+        /* Desain Tombol "Premium" */
+        button { 
+            background-color: var(--accent); 
+            color: white; 
+            border: none; 
+            width: 100%;
+            padding: 18px 0; 
+            font-size: 20px; 
+            font-weight: bold; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: background-color 0.3s ease, box-shadow 0.3s ease; 
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        button:hover { 
+            background-color: var(--accent-hover); 
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+        }
+        
+        button:disabled { 
+            background-color: #ccc; 
+            cursor: not-allowed; 
+            box-shadow: none;
+            opacity: 0.7;
+        }
+
+        /* Result Display (Gaya Modal/Pop-up Kecil) */
+        #result { 
+            margin-top: 30px; 
+            border-radius: 8px; 
+            padding: 20px; 
+            display: none; /* Tersembunyi default */
+            font-size: 16px;
+            animation: slideIn 0.5s ease-out;
+            box-sizing: border-box;
+            border-left: 5px solid transparent;
+        }
+
+        #result h4 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        #result p { margin: 0; margin-bottom: 5px; color: var(--text-muted); }
+        #result .highlight { font-weight: bold; color: var(--primary); }
+
+        .success { 
+            background-color: #d4edda; 
+            color: #155724; 
+            border-left-color: var(--success);
+        }
+        
+        .error { 
+            background-color: #fff3cd; 
+            color: #856404; 
+            border-left-color: var(--error);
+        }
+
+        /* Animasi Slide In */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+    </style>
+</head>
+<body>
+
+<div class="page-container">
+    <h1>Tiket Konser Resmi: <span style="color:var(--accent);">The DevOps Tour</span></h1>
+    <p class="event-details">
+        Bergabunglah dalam tur dunia grup musik elektronik 'The DevOps'. <br>
+        <strong>Lokasi: Stadium Utama Digital Ocean - 08 Juni 2026.</strong><br>
+        <span style="font-size: 14px;">Klik tombol untuk membeli tiket Anda melalui infrastruktur load balancing NGINX kami.</span>
+    </p>
+    
+    <div class="status-header">Status Klaster Backend (3 Node Active):</div>
+    <div class="node-visualizer">
+        <div class="node-dot" id="dot-Node-1" title="Node-1 (Idle)"></div>
+        <div class="node-dot" id="dot-Node-2" title="Node-2 (Idle)"></div>
+        <div class="node-dot" id="dot-Node-3" title="Node-3 (Idle)"></div>
+    </div>
+
+    <button id="bookBtn" onclick="bookTicket()">Beli Tiket Sekarang - Rp 1.500.000</button>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+    async function bookTicket() {
+        const btn = document.getElementById('bookBtn');
+        const resultDiv = document.getElementById('result');
+        
+        // Nonaktifkan tombol saat proses
+        btn.disabled = true;
+        btn.innerText = "Memverifikasi Pembayaran & Memesan Kursi...";
+        resultDiv.style.display = "none";
+        
+        // Reset warna indikator node
+        document.querySelectorAll('.node-dot').forEach(dot => dot.classList.remove('active'));
+        
+        try {
+            const start = performance.now();
+            // Menembak endpoint API melalui NGINX
+            const response = await fetch('/book-ticket');
+            const data = await response.json();
+            const end = performance.now();
+            
+            const timeTaken = (end - start).toFixed(0);
+            
+            resultDiv.className = "success";
+            resultDiv.innerHTML = `
+                <h4>✅ Konfirmasi Pemesanan Berhasil!</h4>
+                <p>Status transaksi Anda: <span class="highlight">Booking Success</span>.</p>
+                <p>Request diproses secara efisien oleh: <span class="highlight">${data.server}</span>.</p>
+                <p>Waktu Respons Jaringan: <span class="highlight">${timeTaken} ms</span>.</p>
+            `;
+            
+            // Aktifkan indikator visual node yang merespons
+            const targetDot = document.getElementById(`dot-${data.server}`);
+            if (targetDot) {
+                targetDot.classList.add('active');
+                targetDot.title = `${data.server} (Last Handled Request)`;
+            }
+            
+        } catch (error) {
+            resultDiv.className = "error";
+            resultDiv.innerHTML = `
+                <h4>❌ Gangguan Koneksi Sistem</h4>
+                <p>Maaf, Gagal terhubung ke gerbang pembayaran. NGINX mendeteksi gangguan di backend server. Silakan coba beberapa saat lagi.</p>
+            `;
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Beli Tiket Sekarang - Rp 1.500.000";
+            resultDiv.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>

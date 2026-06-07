@@ -1,0 +1,10 @@
+# Python Environment
+env/
+__pycache__/
+
+# Node.js
+node_modules/
+
+# OS generated files
+.DS_Store
+Thumbs.db

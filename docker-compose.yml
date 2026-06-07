@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  app1:
+    build: .
+    environment:
+      - SERVER_ID=Node-1
+  
+  app2:
+    build: .
+    environment:
+      - SERVER_ID=Node-2
+
+  app3:
+    build: .
+    environment:
+      - SERVER_ID=Node-3
+
+  nginx:
+    image: nginx:latest
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - app1
+      - app2
+      - app3
